@@ -1,37 +1,47 @@
-// ADD VARIABLES
+//VARIABLES 
 let itemInput = document.getElementById("itemInput");
-let addBtn = document.getElementById("add");
-let removeBtn = document.getElementById("remove")
-let cartList = document.getElementById("list")
+let addItemButton = document.getElementById("add");
+let removeItemButton = document.getElementById("remove");
+let cartList = document.getElementById("list");
+
+// EMPTY ARRAY
 let shoppingList = [];
 
-// ADD ITEM BUTTON
+// BUTTON FUNCTIONS
+addItemButton.addEventListener('click', addItem);
+removeItemButton.addEventListener('click', removeLastItem)
 
-addBtn.addEventListener("click", addItem());
-removeBtn.addEventListener("click", removeLastItem());
+
+
+
 
 function addItem() {
     let item = itemInput.value;
 
-    if (!shoppingList.includes(item)) {
-        return
+    if (shoppingList.includes(item)) {
+        alert("Item is already in cart.")
+        itemInput.value = "";
+        return 
+    } else {
+        shoppingList.push(item)
     }
 
-    shoppingList.push(item)
     renderList();
+    itemInput.value = "";
 }
 
 function removeLastItem() {
-    return shoppingList.pop()
+    shoppingList.pop()
+    renderList()
 }
 
 function renderList() {
     cartList.innerHTML = "";
-    for(let i = 0; i < shoppingList.length; i++){
-        let listItem = document.createElement("li");
+    for(let i = 0; i < shoppingList.length; i++) {
+        let listItem = document.createElement("LI");
         listItem.innerText = shoppingList[i];
-        cartList.appendChild(item)
-}
+        cartList.appendChild(listItem);
+    }
 }
 
 function displayList() {
