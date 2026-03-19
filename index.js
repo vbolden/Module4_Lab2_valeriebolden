@@ -3,7 +3,10 @@
 let shoppingList = []
 
 function addItem(item) {
-    return shoppingList.push(item)
+    if (!shoppingList.includes(item)) {
+        return shoppingList.push(item)
+    }
+
 }
 
 function removeLastItem() {
@@ -16,6 +19,6 @@ function displayList() {
 
 addItem("apple")
 addItem("pear")
-removeLastItem()
+addItem("pear")
+// removeLastItem()
 displayList()
-
