@@ -10,11 +10,12 @@ function removeLastItem() {
     return shoppingList.pop()
 }
 
+function displayList() {
+    console.log(shoppingList)
+}
+
 addItem("apple")
 addItem("pear")
-
-console.log(shoppingList)
-
 removeLastItem()
+displayList()
 
-console.log(shoppingList)
