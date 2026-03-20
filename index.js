@@ -37,7 +37,7 @@ function renderList() {
     cartList.innerHTML = "";
     for (let i = 0; i < shoppingList.length; i++) {
         let listItem = document.createElement("LI");
-        listItem.innerText = shoppingList[i];
+        listItem.innerText = shoppingList[i].toUpperCase();
         cartList.appendChild(listItem);
     }
 }
