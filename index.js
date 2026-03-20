@@ -7,21 +7,19 @@ let cartList = document.getElementById("list");
 // EMPTY ARRAY
 let shoppingList = [];
 
-// BUTTON FUNCTIONS
+// BUTTON EVENT LISTENERS
 addItemButton.addEventListener('click', addItem);
 removeItemButton.addEventListener('click', removeLastItem)
 
 
-
-
-
+// FUNCTIONS
 function addItem() {
     let item = itemInput.value;
 
     if (shoppingList.includes(item)) {
         alert("Item is already in cart.")
         itemInput.value = "";
-        return 
+        return
     } else {
         shoppingList.push(item)
     }
@@ -37,7 +35,7 @@ function removeLastItem() {
 
 function renderList() {
     cartList.innerHTML = "";
-    for(let i = 0; i < shoppingList.length; i++) {
+    for (let i = 0; i < shoppingList.length; i++) {
         let listItem = document.createElement("LI");
         listItem.innerText = shoppingList[i];
         cartList.appendChild(listItem);
