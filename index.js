@@ -47,7 +47,6 @@ function displayList() {
 }
 
 function filterItems() {
-    let result = shoppingList.filter((item) => item.length <= 5);
+    let result = shoppingList.filter((item) => item.length >= 5);
     console.log(result)
 }
-
